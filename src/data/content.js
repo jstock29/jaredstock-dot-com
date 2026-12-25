@@ -1,5 +1,5 @@
 import { db } from "../firebase";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, getDocs, query, where } from "firebase/firestore/lite";
 
 // Content types that get their own pages, edited with the block editor in /admin.
 export const ENTRY_TYPES = {

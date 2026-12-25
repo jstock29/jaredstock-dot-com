@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { db } from "../src/firebase.js";
-import { collection, addDoc, getDocs, deleteDoc, doc } from "firebase/firestore";
+import { collection, addDoc, getDocs, deleteDoc, doc } from "firebase/firestore/lite";
 import { signInAdmin } from "./admin-auth.js";
 
 // Warning: this wipes the projects, publications, skills and work collections first,

@@ -4,7 +4,7 @@
 //   ADMIN_EMAIL=… ADMIN_PASSWORD=… node scripts/migrate-media.js [--dry-run]
 import "dotenv/config";
 import { app, db } from "../src/firebase.js";
-import { collection, getDocs, updateDoc, doc } from "firebase/firestore";
+import { collection, getDocs, updateDoc, doc } from "firebase/firestore/lite";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { signInAdmin } from "./admin-auth.js";
 

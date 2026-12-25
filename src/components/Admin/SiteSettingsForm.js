@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { doc, getDocFromServer, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore/lite';
 import {
   Alert, Box, Button, Card, CardContent, CircularProgress, FormControlLabel, Snackbar, Switch,
   TextField, Typography,
@@ -40,7 +40,7 @@ export default function SiteSettingsForm() {
   const [snack, setSnack] = useState(null);
 
   useEffect(() => {
-    getDocFromServer(doc(db, 'settings', 'site'))
+    getDoc(doc(db, 'settings', 'site'))
       .then((snap) => setForm(mergeSettings(snap.exists() ? snap.data() : {})))
       .catch((err) => {
         setForm(DEFAULT_SETTINGS);
@@ -82,7 +82,7 @@ export default function SiteSettingsForm() {
     try {
       const data = { ...form, updatedAt: new Date().toISOString() };
       await setDoc(doc(db, 'settings', 'site'), data);
-      const check = await getDocFromServer(doc(db, 'settings', 'site'));
+      const check = await getDoc(doc(db, 'settings', 'site'));
       if (!check.exists() || check.data().updatedAt !== data.updatedAt) {
         throw new Error("the database didn't confirm the change. Try again.");
       }
