@@ -1,0 +1,163 @@
+/* Background experiments. Only active with ?bg=<name> in the URL; the live site is unchanged.
+   Delete this folder (and its two lines in src/index.js) once a direction is picked. */
+
+/* ---------- Gradient variants ---------- */
+
+/* Richer: same blue to gold, both ends pushed further. */
+html[data-bg="richer"] body {
+    background-image: linear-gradient(to bottom, #6f8ea8 0%, #b4bdb8 50%, #e8d49a 100%);
+}
+
+/* Warm middle: gold arrives earlier, so most of the page sits in a warm haze. */
+html[data-bg="warm"] body {
+    background-image: linear-gradient(to bottom, #90a4b1 0%, #c6c6b4 30%, #ddd7b7 60%, #e6d39e 100%);
+}
+
+/* Cool: stays blue longer, gold only at the very bottom. */
+html[data-bg="cool"] body {
+    background-image: linear-gradient(to bottom, #8aa2b6 0%, #a9bac4 55%, #cbcdbd 80%, #ddd7b7 100%);
+}
+
+/* Grain: the original gradient with a film-grain texture over it. */
+html[data-bg="grain"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Sky: day ---------- */
+
+html[data-sky="day"] body {
+    background-image:
+        /* soft clouds near the top of the page */
+        radial-gradient(ellipse 340px 90px at 18% 520px, rgba(255, 255, 255, 0.55), transparent 70%),
+        radial-gradient(ellipse 260px 70px at 26% 560px, rgba(255, 255, 255, 0.45), transparent 70%),
+        radial-gradient(ellipse 420px 110px at 82% 260px, rgba(255, 255, 255, 0.5), transparent 70%),
+        radial-gradient(ellipse 300px 80px at 72% 300px, rgba(255, 255, 255, 0.4), transparent 70%),
+        /* sun glow, top right */
+        radial-gradient(circle 420px at 88% 0, rgba(255, 244, 214, 0.7), transparent 70%),
+        /* the sky itself: clear blue at the top, pale near the horizon, warm at the very bottom */
+        linear-gradient(to bottom, #5c8fc6 0%, #8db3d8 22%, #c7dbe9 55%, #eee5cc 88%, #ebd39b 100%);
+}
+
+/* ---------- Sky: night ---------- */
+
+html[data-sky="night"] body {
+    background-color: #070f26;
+    background-image:
+        /* moon glow, top right */
+        radial-gradient(circle 360px at 86% 0, rgba(220, 228, 255, 0.22), transparent 70%),
+        /* the last bit of dusk on the horizon, at the bottom of the page */
+        linear-gradient(to bottom, #060d22 0%, #0b1a3d 35%, #1b2c5a 70%, #3a3e6b 90%, #6a5568 100%);
+}
+
+/* Stars: three tiled layers of dots, fixed to the screen so they stay put while you scroll. */
+html[data-sky="night"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1.4px 1.4px at 23px 41px, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 141px 97px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.2px 1.2px at 77px 173px, rgba(255, 244, 214, 0.8), transparent),
+        radial-gradient(1px 1px at 191px 23px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.6px 1.6px at 61px 251px, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1px 1px at 233px 199px, rgba(220, 228, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 311px 131px, rgba(255, 255, 255, 0.5), transparent);
+    background-size: 257px 283px, 331px 211px, 389px 347px, 223px 241px, 431px 409px, 293px 317px, 367px 263px;
+}
+
+/* Night needs light text. Navy becomes a pale blue; gold accents stay gold. */
+html[data-sky="night"] {
+    --navy: #cfdcf5;
+    --navy-light: #8fb0e6;
+    --neutral: rgba(255, 255, 255, 0.68);
+    --neutral-dark: rgba(255, 255, 255, 0.88);
+    color-scheme: dark;
+}
+
+html[data-sky="night"] .App :is(h1, h2, h3, h4, h5, h6, p, li, .MuiTypography-root):not(.MuiChip-label) {
+    color: #e3e9f5;
+}
+
+html[data-sky="night"] .App :is(.site-footer-line, .site-footer-name, .MuiTypography-caption, .MuiTypography-body2) {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+html[data-sky="night"] .App a:hover :is(h1, h2, h3, h4, h5, h6),
+html[data-sky="night"] .App a:hover,
+html[data-sky="night"] .App .site-footer-name:hover {
+    color: var(--gold-light);
+}
+
+html[data-sky="night"] .site-nav,
+html[data-sky="night"] .anchors-toggle {
+    background: rgba(10, 22, 52, 0.7);
+}
+
+html[data-sky="night"] .site-nav .site-nav-link {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Nav links, icon links and "read more" are dark by default. */
+html[data-sky="night"] :is(.anchors a > h5, .anchors-toggle span) {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+html[data-sky="night"] .anchors-toggle span {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+html[data-sky="night"] .App :is(.link-icon, .project-links a, .project-read-more, .MuiIconButton-root) {
+    color: #cfdcf5;
+}
+
+html[data-sky="night"] .App :is(.link-icon, .project-links a, .project-read-more):hover,
+html[data-sky="night"] .anchors a:hover > h5 {
+    color: var(--gold-light);
+}
+
+@media (max-width: 899px) {
+    html[data-sky="night"] .anchors-open .anchors-links {
+        background: rgba(10, 22, 52, 0.85);
+    }
+}
+
+/* Keep page content above the star / grain layer. */
+html[data-bg] #root {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- The little picker shown while experimenting ---------- */
+
+.bg-lab-picker {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2000;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    font: 12px/1.2 'Montserrat', sans-serif;
+    color: #09306B;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.bg-lab-picker select {
+    font: inherit;
+    color: inherit;
+    border: none;
+    background: transparent;
+}

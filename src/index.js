@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
+import './lab/backgrounds'; // background experiments, only with ?bg= in the URL
 import App from './App';
 import { createTheme, responsiveFontSizes, ThemeProvider } from '@mui/material/styles';
 import { MotionConfig } from 'framer-motion';
