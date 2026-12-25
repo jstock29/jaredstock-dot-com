@@ -119,7 +119,7 @@ html[data-sky="night"] .App :is(.link-icon, .project-links a, .project-read-more
     color: #cfdcf5;
 }
 
-html[data-sky="night"] .App :is(.link-icon, .project-links a, .project-read-more):hover,
+html[data-sky="night"] .App :is(.link-icon, .project-links a, .project-read-more, a.link):hover,
 html[data-sky="night"] .anchors a:hover > h5 {
     color: var(--gold-light);
 }
@@ -160,4 +160,17 @@ html[data-bg] #root {
     color: inherit;
     border: none;
     background: transparent;
+}
+
+/* Night: a few more dark bits (inline links, timeline line, footer name). */
+html[data-sky="night"] .App a.link {
+    color: var(--gold-light);
+}
+
+html[data-sky="night"] .App .MuiTimelineConnector-root {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+html[data-sky="night"] .App .footer-snow-toggle {
+    color: rgba(255, 255, 255, 0.75);
 }
