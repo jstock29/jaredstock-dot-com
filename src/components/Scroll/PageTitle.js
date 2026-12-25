@@ -47,6 +47,7 @@ export const PageTitle = ({ name, links = {} }) => {
       <Grid
         container
         direction="row"
+        wrap="nowrap"
         justifyContent="space-evenly"
         alignItems="center"
         className="links-grid"
