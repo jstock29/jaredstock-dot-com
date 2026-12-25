@@ -1,5 +1,11 @@
 html{
     scroll-behavior: smooth;
+    scrollbar-color: rgba(9, 48, 107, 0.35) transparent;
+}
+
+::selection {
+    background: var(--gold-light);
+    color: var(--navy);
 }
 
 body {

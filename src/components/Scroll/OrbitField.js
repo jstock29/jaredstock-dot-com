@@ -1,5 +1,4 @@
 import React, { useRef, useEffect } from "react";
-import p5 from "p5";
 
 const defaults = {
   numShapes: 24,
@@ -119,6 +118,12 @@ export const OrbitField = ({
       return;
     }
 
+    // p5 is loaded after first paint, the shapes hold still when the OS asks for
+    // reduced motion, and the loop pauses while the canvas is off screen.
+    let cancelled = false;
+    let observer;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
     const sketch = (p) => {
       let shapes = [];
       let canvasCenter = { x: 0, y: 0 };
@@ -193,6 +198,7 @@ export const OrbitField = ({
             damping: p.random(cfg.dampingRange[0], cfg.dampingRange[1]),
           });
         }
+        if (reduceMotion) p.noLoop(); // draw one still frame
       };
 
       p.draw = () => {
@@ -294,10 +300,21 @@ export const OrbitField = ({
       }
     };
 
-    const p5Instance = new p5(sketch);
-    p5Ref.current = p5Instance;
+    import("p5").then(({ default: P5 }) => {
+      if (cancelled || !containerRef.current || p5Ref.current) return;
+      const instance = new P5(sketch);
+      p5Ref.current = instance;
+      if (reduceMotion || !("IntersectionObserver" in window)) return;
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) instance.loop();
+        else instance.noLoop();
+      });
+      observer.observe(containerRef.current);
+    });
 
     return () => {
+      cancelled = true;
+      observer?.disconnect();
       if (p5Ref.current) {
         p5Ref.current.removeResizeListener?.();
         p5Ref.current.remove();

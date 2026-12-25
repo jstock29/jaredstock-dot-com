@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { db } from "../firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore/lite";
 
 // Everything on the site that isn't a list lives in one doc: settings/site.
 // These defaults are what the site showed before it was editable, so a missing

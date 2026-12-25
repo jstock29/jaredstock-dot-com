@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
-import { addDoc, collection, doc, getDocFromServer, updateDoc } from 'firebase/firestore';
+import { addDoc, collection, doc, getDoc, updateDoc } from 'firebase/firestore/lite';
 import {
   Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Card, CardContent, CircularProgress,
   Container, FormControlLabel, IconButton, Menu, MenuItem, Paper, Snackbar, Switch, TextField,
@@ -383,7 +383,7 @@ export default function EntryEditor() {
       return;
     }
     if (id === createdId.current) return;
-    getDocFromServer(doc(db, type, id))
+    getDoc(doc(db, type, id))
       .then((snap) => {
         if (!snap.exists()) throw new Error(`That ${config.singular} doesn't exist.`);
         const data = snap.data();
@@ -549,7 +549,7 @@ export default function EntryEditor() {
       }
 
       // Read it back from the server so "Saved" means the site really has it.
-      const check = await getDocFromServer(doc(db, type, savedId));
+      const check = await getDoc(doc(db, type, savedId));
       if (!check.exists() || check.data().updatedAt !== data.updatedAt) {
         throw new Error("the database didn't confirm the change. Try again.");
       }

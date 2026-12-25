@@ -1,5 +1,4 @@
 import React, { useRef, useEffect } from "react";
-import p5 from "p5";
 
 export const SnowAccumulator = ({ className, style, isActive }) => {
   const containerRef = useRef(null);
@@ -248,10 +247,14 @@ export const SnowAccumulator = ({ className, style, isActive }) => {
       }
     };
 
-    const p5Instance = new p5(sketch);
-    p5Ref.current = p5Instance;
+    let cancelled = false;
+    import("p5").then(({ default: P5 }) => {
+      if (cancelled || !containerRef.current || p5Ref.current) return;
+      p5Ref.current = new P5(sketch);
+    });
 
     return () => {
+      cancelled = true;
       if (p5Ref.current) {
         p5Ref.current.removeResizeListener?.();
         p5Ref.current.remove();

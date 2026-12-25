@@ -1,6 +1,31 @@
 @use "@styles/colors" as colors;
+@use "@styles/variables" as var;
+
+// Two columns on wide screens, one on phones; an odd last card sits centred.
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 1000px;
+    margin: 24px auto var.$spacing-xl;
+    padding: 0 16px;
+
+    @media (min-width: 900px) {
+        grid-template-columns: 1fr 1fr;
+        gap: 56px 48px;
+
+        > .project-item:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: calc(50% - 24px);
+        }
+    }
+}
 
 .project-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     opacity: 0;
     transform: translateY(50px);
     transition:
@@ -13,37 +38,55 @@
     transform: translateY(0);
 }
 
-.project {
-    position: relative;
-    padding: 8px;
-    margin: 24px auto; /* Center the project block itself */
-    display: flex; /* Use flexbox to center children */
-    flex-direction: column; /* Stack children vertically */
-    align-items: center; /* Center children horizontally */
+.project-image-link {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
 }
 
-.responsive {
+// Every screenshot gets the same frame, cropped from the top, so cards line up.
+.project-image {
+    display: block;
     width: 100%;
-    max-width: 520px;
-    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top center;
     border-radius: 12px;
+    background: rgba(255, 255, 255, 0.35);
     box-shadow: 0 4px 20px rgba(9, 48, 107, 0.12);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    object-fit: cover;
 }
 
-.responsive:hover {
+.project-image-link:hover .project-image {
     transform: translateY(-4px);
     box-shadow: 0 8px 30px rgba(9, 48, 107, 0.2);
 }
 
-.project-image {
-    margin-bottom: 16px;
+.project-title-link {
+    padding: 0;
+}
+
+.project-heading {
+    color: colors.$navy;
+    margin: 0 0 8px;
+}
+
+.project-desc {
+    max-width: 480px;
+    margin: 0 auto 4px;
+    line-height: 1.6;
+}
+
+.project-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .project-read-more {
     display: inline-block;
-    padding: 12px 0;
+    padding: 12px 8px;
     color: colors.$neutral;
     font-size: 0.9rem;
     text-decoration: none;
@@ -53,22 +96,4 @@
 .project-read-more:hover {
     color: colors.$gold;
     transform: translateX(4px);
-}
-
-.project-desc {
-    max-width: 600px;
-    margin: 0 auto 12px;
-    line-height: 1.6;
-}
-
-.project-heading {
-    color: colors.$navy;
-    margin: 0 0 12px;
-}
-
-.content {
-    width: 100% !important;
-    max-width: 90% !important;
-    margin: 8px auto; /* Center the content block */
-    text-align: center; /* Center text content */
 }

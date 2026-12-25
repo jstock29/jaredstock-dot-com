@@ -1,6 +1,6 @@
 import Shapes from "../components/Shapes/Shapes";
 import React, { useState, useEffect, useRef } from "react";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore/lite";
 import { motion, AnimatePresence } from "framer-motion";
 import { Chip, Grid } from "@mui/material";
 import { db } from "../firebase";
@@ -51,6 +51,11 @@ export default function Home() {
   const skillsGridRef = useRef(null);
   const [activeFilter, setActiveFilter] = useState(null);
   const [isSnowActive, setIsSnowActive] = useState(false);
+  // The snow canvas only mounts once someone first lets it snow, then stays to melt.
+  const [snowStarted, setSnowStarted] = useState(false);
+  useEffect(() => {
+    if (isSnowActive) setSnowStarted(true);
+  }, [isSnowActive]);
 
   const handleChipClick = (type) => setActiveFilter(activeFilter === type ? null : type);
 
@@ -196,8 +201,8 @@ export default function Home() {
             <div>
               <h1 className="section-title">{sections.projects.title}</h1>
             </div>
-            <Grid container direction="column" justifyContent="space-evenly" alignItems="center">
-              {projects.map((proj, i) => (
+            <div className="projects-grid">
+              {projects.map((proj) => (
                 <Project
                   title={proj.title}
                   text={proj.text}
@@ -206,10 +211,9 @@ export default function Home() {
                   github={proj.github}
                   to={entryPath("projects", proj)}
                   key={proj.id}
-                  alternate={i % 2 !== 0}
                 />
               ))}
-            </Grid>
+            </div>
           </div>
         )}
         {sections.publications.show && (
@@ -245,10 +249,12 @@ export default function Home() {
             pointerEvents: "none", // Let clicks pass through
           }}
         >
-          <SnowAccumulator
-            style={{ width: "100%", height: "100%", pointerEvents: "none" }}
-            isActive={isSnowActive}
-          />
+          {snowStarted && (
+            <SnowAccumulator
+              style={{ width: "100%", height: "100%", pointerEvents: "none" }}
+              isActive={isSnowActive}
+            />
+          )}
         </div>
         <div
           className="footer"

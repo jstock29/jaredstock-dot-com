@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { db } from '../../firebase';
 import {
   collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query
-} from 'firebase/firestore';
+} from 'firebase/firestore/lite';
 import {
   Typography, Button, Box, Table, TableBody, TableCell,
   TableContainer, TableHead, TableRow, Paper, IconButton, Dialog,

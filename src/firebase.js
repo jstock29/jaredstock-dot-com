@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore/lite";
 import { connectAuthEmulator, getAuth } from "firebase/auth";
 
 // Vite inlines import.meta.env in the browser; the Node scripts read process.env instead.
