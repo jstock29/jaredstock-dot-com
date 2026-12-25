@@ -48,12 +48,33 @@ html[data-sky="day"] body {
         linear-gradient(to bottom, #1f5aa0 0, #3573ba 700px, #6c9fd3 1500px, #9cc2e5 70%, #cde2f2 90%, #eaf3f9 100%);
 }
 
+/* Wispy clouds the rest of the way down, the daytime match for the stars: a few long,
+   faint streaks tiled across a large area, fixed to the screen like the stars. */
+html[data-sky="day"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(ellipse 260px 22px at 180px 140px, rgba(255, 255, 255, 0.5), transparent 70%),
+        radial-gradient(ellipse 160px 14px at 260px 162px, rgba(255, 255, 255, 0.28), transparent 70%),
+        radial-gradient(ellipse 320px 26px at 640px 520px, rgba(255, 255, 255, 0.45), transparent 70%),
+        radial-gradient(ellipse 190px 16px at 540px 545px, rgba(255, 255, 255, 0.24), transparent 70%),
+        radial-gradient(ellipse 220px 18px at 300px 860px, rgba(255, 255, 255, 0.42), transparent 70%);
+    background-size: 900px 1000px;
+}
+
 /* The name sits in the deepest blue, so it goes white there. */
-html[data-sky="day"] .page-title :is(.title, .link-icon) {
+html[data-sky="day"] :is(.page-title .title, .page-title .link-icon, .project-page-title, .project-page-links a, .project-page-links .MuiSvgIcon-root) {
     color: #f4f8fc;
 }
 
-html[data-sky="day"] .page-title .link-icon:hover {
+html[data-sky="day"] :is(.project-page-tagline, .project-page-meta) {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+html[data-sky="day"] :is(.page-title, .project-page-header) .link-icon:hover {
     color: var(--gold-light);
 }
 
@@ -103,17 +124,17 @@ html[data-sky="night"] {
     color-scheme: dark;
 }
 
-html[data-sky="night"] .App :is(h1, h2, h3, h4, h5, h6, p, li, .MuiTypography-root):not(.MuiChip-label) {
+html[data-sky="night"] #root :is(h1, h2, h3, h4, h5, h6, p, li, .MuiTypography-root):not(.MuiChip-label) {
     color: #e3e9f5;
 }
 
-html[data-sky="night"] .App :is(.site-footer-line, .site-footer-name, .MuiTypography-caption, .MuiTypography-body2) {
+html[data-sky="night"] #root :is(.site-footer-line, .site-footer-name, .MuiTypography-caption, .MuiTypography-body2) {
     color: rgba(255, 255, 255, 0.68);
 }
 
-html[data-sky="night"] .App a:hover :is(h1, h2, h3, h4, h5, h6),
-html[data-sky="night"] .App a:hover,
-html[data-sky="night"] .App .site-footer-name:hover {
+html[data-sky="night"] #root a:hover :is(h1, h2, h3, h4, h5, h6),
+html[data-sky="night"] #root a:hover,
+html[data-sky="night"] #root .site-footer-name:hover {
     color: var(--gold-light);
 }
 
@@ -135,11 +156,11 @@ html[data-sky="night"] .anchors-toggle span {
     background: rgba(255, 255, 255, 0.8);
 }
 
-html[data-sky="night"] .App :is(.link-icon, .project-links a, .project-read-more, .MuiIconButton-root) {
+html[data-sky="night"] #root :is(.link-icon, .project-links a, .project-read-more, .MuiIconButton-root) {
     color: #cfdcf5;
 }
 
-html[data-sky="night"] .App :is(.link-icon, .project-links a, .project-read-more, a.link):hover,
+html[data-sky="night"] #root :is(.link-icon, .project-links a, .project-read-more, a.link):hover,
 html[data-sky="night"] .anchors a:hover > h5 {
     color: var(--gold-light);
 }
@@ -183,19 +204,31 @@ html[data-bg] #root {
 }
 
 /* Night: a few more dark bits (inline links, timeline line, footer name). */
-html[data-sky="night"] .App a.link {
+html[data-sky="night"] #root a.link {
     color: var(--gold-light);
 }
 
-html[data-sky="night"] .App .MuiTimelineConnector-root {
+html[data-sky="night"] #root .MuiTimelineConnector-root {
     background-color: rgba(255, 255, 255, 0.35);
 }
 
 /* Footer: name and the "year | place" line in one color, matching the sky. */
-html[data-sky="night"] .App :is(.footer, .footer-snow-toggle) {
+html[data-sky="night"] #root :is(.footer, .footer-snow-toggle) {
     color: rgba(255, 255, 255, 0.8);
 }
 
-html[data-sky="day"] .App :is(.footer, .footer-snow-toggle) {
+html[data-sky="day"] #root :is(.footer, .footer-snow-toggle, .site-footer-line, .site-footer-name) {
     color: var(--navy);
+}
+
+html[data-sky="night"] #root :is(.project-page-title, .project-page-pager-title, .project-page-cta, .block-text a) {
+    color: #e3e9f5;
+}
+
+html[data-sky="night"] #root :is(.project-page-tagline, .project-page-meta, .project-page-pager-label, .project-page figcaption, .site-footer-line) {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+html[data-sky="night"] #root :is(.project-page-links a, .project-page-links .MuiSvgIcon-root) {
+    color: #cfdcf5;
 }
