@@ -32,31 +32,46 @@ html[data-bg="grain"] body::before {
 
 /* ---------- Sky: day ---------- */
 
+/* Deep blue overhead, brightening toward a pale horizon at the footer. */
 html[data-sky="day"] body {
+    background-color: #2a64a8;
     background-image:
         /* soft clouds near the top of the page */
-        radial-gradient(ellipse 340px 90px at 18% 520px, rgba(255, 255, 255, 0.55), transparent 70%),
-        radial-gradient(ellipse 260px 70px at 26% 560px, rgba(255, 255, 255, 0.45), transparent 70%),
-        radial-gradient(ellipse 420px 110px at 82% 260px, rgba(255, 255, 255, 0.5), transparent 70%),
-        radial-gradient(ellipse 300px 80px at 72% 300px, rgba(255, 255, 255, 0.4), transparent 70%),
+        radial-gradient(ellipse 340px 90px at 18% 520px, rgba(255, 255, 255, 0.4), transparent 70%),
+        radial-gradient(ellipse 260px 70px at 26% 560px, rgba(255, 255, 255, 0.32), transparent 70%),
+        radial-gradient(ellipse 420px 110px at 82% 260px, rgba(255, 255, 255, 0.36), transparent 70%),
+        radial-gradient(ellipse 300px 80px at 72% 300px, rgba(255, 255, 255, 0.28), transparent 70%),
         /* sun glow, top right */
-        radial-gradient(circle 420px at 88% 0, rgba(255, 244, 214, 0.7), transparent 70%),
-        /* the sky itself: clear blue at the top, pale near the horizon, warm at the very bottom */
-        linear-gradient(to bottom, #5c8fc6 0%, #8db3d8 22%, #c7dbe9 55%, #eee5cc 88%, #ebd39b 100%);
+        radial-gradient(circle 420px at 88% 0, rgba(255, 250, 235, 0.45), transparent 70%),
+        /* light along the horizon, so the footer sits in the brightest part of the sky */
+        radial-gradient(ellipse 120% 700px at 50% 100%, rgba(250, 252, 255, 0.85), transparent 70%),
+        linear-gradient(to bottom, #1f5aa0 0, #3573ba 700px, #6c9fd3 1500px, #9cc2e5 70%, #cde2f2 90%, #eaf3f9 100%);
+}
+
+/* The name sits in the deepest blue, so it goes white there. */
+html[data-sky="day"] .page-title :is(.title, .link-icon) {
+    color: #f4f8fc;
+}
+
+html[data-sky="day"] .page-title .link-icon:hover {
+    color: var(--gold-light);
 }
 
 /* ---------- Sky: night ---------- */
 
+/* Near black overhead, brightening to a dusky horizon at the footer. */
 html[data-sky="night"] body {
-    background-color: #070f26;
+    background-color: #02040c;
     background-image:
         /* moon glow, top right */
-        radial-gradient(circle 360px at 86% 0, rgba(220, 228, 255, 0.22), transparent 70%),
-        /* the last bit of dusk on the horizon, at the bottom of the page */
-        linear-gradient(to bottom, #060d22 0%, #0b1a3d 35%, #1b2c5a 70%, #3a3e6b 90%, #6a5568 100%);
+        radial-gradient(circle 360px at 86% 0, rgba(220, 228, 255, 0.16), transparent 70%),
+        /* the last light on the horizon */
+        radial-gradient(ellipse 120% 700px at 50% 100%, rgba(120, 110, 170, 0.55), transparent 70%),
+        linear-gradient(to bottom, #010309 0%, #030817 30%, #08122c 60%, #142048 82%, #263264 94%, #3a3f74 100%);
 }
 
-/* Stars: three tiled layers of dots, fixed to the screen so they stay put while you scroll. */
+/* Stars: tiled layers of dots, fixed to the screen so they stay put while you scroll.
+   The last few are bigger, with a soft halo. */
 html[data-sky="night"] body::before {
     content: "";
     position: fixed;
@@ -64,14 +79,19 @@ html[data-sky="night"] body::before {
     z-index: 0;
     pointer-events: none;
     background-image:
-        radial-gradient(1.4px 1.4px at 23px 41px, rgba(255, 255, 255, 0.9), transparent),
-        radial-gradient(1px 1px at 141px 97px, rgba(255, 255, 255, 0.7), transparent),
-        radial-gradient(1.2px 1.2px at 77px 173px, rgba(255, 244, 214, 0.8), transparent),
-        radial-gradient(1px 1px at 191px 23px, rgba(255, 255, 255, 0.6), transparent),
-        radial-gradient(1.6px 1.6px at 61px 251px, rgba(255, 255, 255, 0.85), transparent),
-        radial-gradient(1px 1px at 233px 199px, rgba(220, 228, 255, 0.7), transparent),
-        radial-gradient(1px 1px at 311px 131px, rgba(255, 255, 255, 0.5), transparent);
-    background-size: 257px 283px, 331px 211px, 389px 347px, 223px 241px, 431px 409px, 293px 317px, 367px 263px;
+        radial-gradient(circle at 37px 61px, #fff 0 1.6px, rgba(255, 255, 255, 0.35) 2.4px, transparent 6px),
+        radial-gradient(circle at 211px 143px, #fff8e6 0 1.4px, rgba(255, 244, 214, 0.3) 2.2px, transparent 5px),
+        radial-gradient(circle at 97px 301px, #e6ecff 0 1.8px, rgba(220, 228, 255, 0.35) 2.6px, transparent 7px),
+        radial-gradient(1.6px 1.6px at 23px 41px, #fff, transparent),
+        radial-gradient(1.2px 1.2px at 141px 97px, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(1.4px 1.4px at 77px 173px, rgba(255, 244, 214, 0.95), transparent),
+        radial-gradient(1.2px 1.2px at 191px 23px, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.8px 1.8px at 61px 251px, #fff, transparent),
+        radial-gradient(1.2px 1.2px at 233px 199px, rgba(220, 228, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 311px 131px, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 157px 277px, rgba(255, 255, 255, 0.7), transparent);
+    background-size: 613px 571px, 727px 659px, 541px 787px,
+        257px 283px, 331px 211px, 389px 347px, 223px 241px, 431px 409px, 293px 317px, 367px 263px, 199px 307px;
 }
 
 /* Night needs light text. Navy becomes a pale blue; gold accents stay gold. */
@@ -171,6 +191,11 @@ html[data-sky="night"] .App .MuiTimelineConnector-root {
     background-color: rgba(255, 255, 255, 0.35);
 }
 
-html[data-sky="night"] .App .footer-snow-toggle {
-    color: rgba(255, 255, 255, 0.75);
+/* Footer: name and the "year | place" line in one color, matching the sky. */
+html[data-sky="night"] .App :is(.footer, .footer-snow-toggle) {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+html[data-sky="day"] .App :is(.footer, .footer-snow-toggle) {
+    color: var(--navy);
 }

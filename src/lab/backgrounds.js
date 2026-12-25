@@ -13,7 +13,7 @@ const VARIANTS = {
   sky: 'Sky: follow light/dark mode',
 };
 
-const THEME_COLOR = { day: '#5c8fc6', night: '#060d22' };
+const THEME_COLOR = { day: '#1f5aa0', night: '#010309' };
 
 const fromUrl = new URLSearchParams(window.location.search).get('bg');
 if (fromUrl === 'off') sessionStorage.removeItem('bg-lab');
