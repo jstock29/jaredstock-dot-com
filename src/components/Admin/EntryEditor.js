@@ -330,6 +330,18 @@ function AddBlockButton({ onAdd, label = 'Add block', size = 'small', fullWidth 
   );
 }
 
+// A white card around a group of fields, so they don't sit straight on the background.
+function FieldCard({ title, children }) {
+  return (
+    <Card variant="outlined" sx={{ mb: 3, borderRadius: 2 }}>
+      <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: { xs: 1.5, sm: 2 }, '&:last-child': { pb: { xs: 1.5, sm: 2 } } }}>
+        {title && <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: -0.5 }}>{title}</Typography>}
+        {children}
+      </CardContent>
+    </Card>
+  );
+}
+
 function Section({ title, summary, defaultExpanded = true, children }) {
   return (
     <Accordion defaultExpanded={defaultExpanded} disableGutters variant="outlined" sx={{ mb: 2, borderRadius: 2, '&:before': { display: 'none' } }}>
@@ -647,9 +659,10 @@ export default function EntryEditor() {
       {/* Sticky top bar: always reachable while scrolling a long post, on a phone too. */}
       <Box
         sx={{
-          position: 'sticky', top: 0, zIndex: 5, py: 1, mb: 2,
-          backgroundColor: 'rgba(255, 255, 255, 0.85)', backdropFilter: 'blur(8px)',
-          borderBottom: '1px solid', borderColor: 'divider',
+          position: 'sticky', top: { xs: 0, sm: 8 }, zIndex: 5, py: 1, px: 1.5, mb: 2,
+          mx: { xs: -1.5, sm: 0 }, borderRadius: { xs: 0, sm: 2 },
+          backgroundColor: 'rgba(255, 255, 255, 0.9)', backdropFilter: 'blur(8px)',
+          borderStyle: 'solid', borderColor: 'divider', borderWidth: { xs: '0 0 1px', sm: 1 },
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
@@ -688,10 +701,10 @@ export default function EntryEditor() {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.5, flexWrap: 'wrap', '& .MuiButton-root': { whiteSpace: 'nowrap' } }}>
           <ToggleButtonGroup size="small" exclusive value={view} onChange={(_, v) => v && setView(v)} aria-label="Editor view">
             <ToggleButton value="write" sx={{ px: 1.25 }}>
-              <NotesIcon fontSize="small" sx={{ mr: 0.5 }} /> Write
+              <NotesIcon fontSize="small" sx={{ mr: 0.5, display: { xs: 'none', sm: 'inline-block' } }} /> Write
             </ToggleButton>
             <ToggleButton value="preview" sx={{ px: 1.25 }}>
-              <VisibilityIcon fontSize="small" sx={{ mr: 0.5 }} /> Preview
+              <VisibilityIcon fontSize="small" sx={{ mr: 0.5, display: { xs: 'none', sm: 'inline-block' } }} /> Preview
             </ToggleButton>
           </ToggleButtonGroup>
           <Box sx={{ flex: 1 }} />
@@ -750,7 +763,7 @@ export default function EntryEditor() {
         <>
           {isPost ? (
             <>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3 }}>
+              <FieldCard>
                 <Field label="Title" required value={entry.title} onChange={setTitle} />
                 <Field
                   label="Subtitle"
@@ -758,26 +771,24 @@ export default function EntryEditor() {
                   onChange={(e) => set({ tagline: e.target.value })}
                   helperText="Optional. Shown under the title and used in link previews when there's no share description."
                 />
-              </Box>
+              </FieldCard>
               <Section title="Hero image" summary={entry.hero.src ? 'Set' : 'None yet'} defaultExpanded={false}>
                 {heroFields}
               </Section>
             </>
           ) : (
             <>
-              <Typography variant="overline" color="text.secondary">Basics</Typography>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 4 }}>
+              <FieldCard title="Basics">
                 <Field label="Title" required value={entry.title} onChange={setTitle} />
                 {slugField}
                 {basicsRows}
-              </Box>
+              </FieldCard>
 
-              <Typography variant="overline" color="text.secondary">Hero</Typography>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 4 }}>{heroFields}</Box>
+              <FieldCard title="Hero">{heroFields}</FieldCard>
             </>
           )}
 
-          <Typography variant="overline" color="text.secondary">
+          <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>
             {type === 'pages' ? 'Content' : isPost ? 'Post' : 'Story'}
           </Typography>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 4 }}>

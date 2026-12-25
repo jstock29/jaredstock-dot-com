@@ -236,29 +236,37 @@ const CollectionTab = ({ collectionName, title }) => {
           No records yet. Click "Add" to create one.
         </Typography>
       ) : (
-        <TableContainer component={Paper} variant="outlined">
+        <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
           <Table size="small">
             <TableHead>
               <TableRow sx={{ backgroundColor: 'action.hover' }}>
                 {displayFields.map((f) => (
-                  <TableCell key={f.key} sx={{ fontWeight: 600 }}>
-                    {f.label}
+                  <TableCell key={f.key} sx={{ fontWeight: 600, px: { xs: 1, sm: 2 } }}>
+                    {/* The form's hint in brackets is too long for a column header. */}
+                    {f.label.split(' (')[0]}
                   </TableCell>
                 ))}
-                <TableCell align="right" sx={{ fontWeight: 600 }}>Actions</TableCell>
+                <TableCell align="right" sx={{ fontWeight: 600, px: { xs: 1, sm: 2 } }}>
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Actions</Box>
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {records.map((record) => (
                 <TableRow key={record.id} hover>
                   {displayFields.map((f) => (
-                    <TableCell key={f.key} sx={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <TableCell
+                      key={f.key}
+                      onClick={() => handleOpenEdit(record)}
+                      sx={{ maxWidth: { xs: 140, sm: 220 }, px: { xs: 1, sm: 2 }, cursor: 'pointer', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    >
                       {String(record[f.key] ?? '—')}
                     </TableCell>
                   ))}
-                  <TableCell align="right">
+                  <TableCell align="right" sx={{ whiteSpace: 'nowrap', px: { xs: 0.5, sm: 2 } }}>
+                    {/* On phones a tap on the row edits it, which leaves room for delete. */}
                     <Tooltip title="Edit">
-                      <IconButton size="small" onClick={() => handleOpenEdit(record)}>
+                      <IconButton size="small" aria-label="Edit" onClick={() => handleOpenEdit(record)} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
                         <EditIcon fontSize="small" />
                       </IconButton>
                     </Tooltip>

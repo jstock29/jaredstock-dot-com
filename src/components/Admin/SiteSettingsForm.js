@@ -17,7 +17,7 @@ const SECTION_HELP = {
 
 function Section({ title, help, children }) {
   return (
-    <Card variant="outlined" sx={{ mb: 3 }}>
+    <Card variant="outlined" sx={{ mb: 3, borderRadius: 2 }}>
       <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Box>
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>{title}</Typography>
@@ -97,12 +97,13 @@ export default function SiteSettingsForm() {
   };
 
   return (
-    <Box sx={{ maxWidth: 760 }}>
+    <Box>
       <Box
         sx={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, gap: 2,
-          position: 'sticky', top: 8, zIndex: 2, py: 1, px: 2, mx: -2, borderRadius: 2,
-          backgroundColor: 'rgba(255, 255, 255, 0.6)', backdropFilter: 'blur(8px)',
+          position: 'sticky', top: 8, zIndex: 2, py: 1, px: 2, borderRadius: 2,
+          border: '1px solid', borderColor: 'divider',
+          backgroundColor: 'rgba(255, 255, 255, 0.85)', backdropFilter: 'blur(8px)',
         }}
       >
         <Typography variant="h6" component="h2" sx={{ fontWeight: 600 }}>Site</Typography>
