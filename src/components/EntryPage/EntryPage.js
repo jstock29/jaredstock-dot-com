@@ -152,9 +152,6 @@ export default function EntryPage({ type }) {
             <span className="project-page-pager-label">← previous</span>
             <span className="project-page-pager-title">{prev.title}</span>
           </Link>
-          <Link to={backTo} className="project-page-pager-center" aria-label={listing ? `All ${listing.label}` : "Home"}>
-            <span className="project-page-pager-sun" />
-          </Link>
           <Link to={entryPath(type, next)} className="project-page-pager-next">
             <span className="project-page-pager-label">next →</span>
             <span className="project-page-pager-title">{next.title}</span>
