@@ -49,10 +49,6 @@
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-
-    @media (min-width: 900px) {
-        aspect-ratio: 16 / 10;
-    }
     object-fit: cover;
     object-position: top center;
     border-radius: 12px;
