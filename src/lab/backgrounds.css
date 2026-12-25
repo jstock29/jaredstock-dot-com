@@ -1,0 +1,234 @@
+/* Background experiments. Only active with ?bg=<name> in the URL; the live site is unchanged.
+   Delete this folder (and its two lines in src/index.js) once a direction is picked. */
+
+/* ---------- Gradient variants ---------- */
+
+/* Richer: same blue to gold, both ends pushed further. */
+html[data-bg="richer"] body {
+    background-image: linear-gradient(to bottom, #6f8ea8 0%, #b4bdb8 50%, #e8d49a 100%);
+}
+
+/* Warm middle: gold arrives earlier, so most of the page sits in a warm haze. */
+html[data-bg="warm"] body {
+    background-image: linear-gradient(to bottom, #90a4b1 0%, #c6c6b4 30%, #ddd7b7 60%, #e6d39e 100%);
+}
+
+/* Cool: stays blue longer, gold only at the very bottom. */
+html[data-bg="cool"] body {
+    background-image: linear-gradient(to bottom, #8aa2b6 0%, #a9bac4 55%, #cbcdbd 80%, #ddd7b7 100%);
+}
+
+/* Grain: the original gradient with a film-grain texture over it. */
+html[data-bg="grain"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Sky: day ---------- */
+
+/* Deep blue overhead, brightening toward a pale horizon at the footer. */
+html[data-sky="day"] body {
+    background-color: #2a64a8;
+    background-image:
+        /* soft clouds near the top of the page */
+        radial-gradient(ellipse 340px 90px at 18% 520px, rgba(255, 255, 255, 0.4), transparent 70%),
+        radial-gradient(ellipse 260px 70px at 26% 560px, rgba(255, 255, 255, 0.32), transparent 70%),
+        radial-gradient(ellipse 420px 110px at 82% 260px, rgba(255, 255, 255, 0.36), transparent 70%),
+        radial-gradient(ellipse 300px 80px at 72% 300px, rgba(255, 255, 255, 0.28), transparent 70%),
+        /* sun glow, top right */
+        radial-gradient(circle 420px at 88% 0, rgba(255, 250, 235, 0.45), transparent 70%),
+        /* light along the horizon, so the footer sits in the brightest part of the sky */
+        radial-gradient(ellipse 120% 700px at 50% 100%, rgba(250, 252, 255, 0.85), transparent 70%),
+        linear-gradient(to bottom, #1f5aa0 0, #3573ba 700px, #6c9fd3 1500px, #9cc2e5 70%, #cde2f2 90%, #eaf3f9 100%);
+}
+
+/* Wispy clouds the rest of the way down, the daytime match for the stars: a few long,
+   faint streaks tiled across a large area, fixed to the screen like the stars. */
+html[data-sky="day"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(ellipse 260px 22px at 180px 140px, rgba(255, 255, 255, 0.5), transparent 70%),
+        radial-gradient(ellipse 160px 14px at 260px 162px, rgba(255, 255, 255, 0.28), transparent 70%),
+        radial-gradient(ellipse 320px 26px at 640px 520px, rgba(255, 255, 255, 0.45), transparent 70%),
+        radial-gradient(ellipse 190px 16px at 540px 545px, rgba(255, 255, 255, 0.24), transparent 70%),
+        radial-gradient(ellipse 220px 18px at 300px 860px, rgba(255, 255, 255, 0.42), transparent 70%);
+    background-size: 900px 1000px;
+}
+
+/* The name sits in the deepest blue, so it goes white there. */
+html[data-sky="day"] :is(.page-title .title, .page-title .link-icon, .project-page-title, .project-page-links a, .project-page-links .MuiSvgIcon-root) {
+    color: #f4f8fc;
+}
+
+html[data-sky="day"] :is(.project-page-tagline, .project-page-meta) {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+html[data-sky="day"] :is(.page-title, .project-page-header) .link-icon:hover {
+    color: var(--gold-light);
+}
+
+/* ---------- Sky: night ---------- */
+
+/* Near black overhead, brightening to a dusky horizon at the footer. */
+html[data-sky="night"] body {
+    background-color: #02040c;
+    background-image:
+        /* moon glow, top right */
+        radial-gradient(circle 360px at 86% 0, rgba(220, 228, 255, 0.16), transparent 70%),
+        /* the last light on the horizon */
+        radial-gradient(ellipse 120% 700px at 50% 100%, rgba(120, 110, 170, 0.55), transparent 70%),
+        linear-gradient(to bottom, #010309 0%, #030817 30%, #08122c 60%, #142048 82%, #263264 94%, #3a3f74 100%);
+}
+
+/* Stars: tiled layers of dots, fixed to the screen so they stay put while you scroll.
+   The last few are bigger, with a soft halo. */
+html[data-sky="night"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 37px 61px, #fff 0 1.6px, rgba(255, 255, 255, 0.35) 2.4px, transparent 6px),
+        radial-gradient(circle at 211px 143px, #fff8e6 0 1.4px, rgba(255, 244, 214, 0.3) 2.2px, transparent 5px),
+        radial-gradient(circle at 97px 301px, #e6ecff 0 1.8px, rgba(220, 228, 255, 0.35) 2.6px, transparent 7px),
+        radial-gradient(1.6px 1.6px at 23px 41px, #fff, transparent),
+        radial-gradient(1.2px 1.2px at 141px 97px, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(1.4px 1.4px at 77px 173px, rgba(255, 244, 214, 0.95), transparent),
+        radial-gradient(1.2px 1.2px at 191px 23px, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.8px 1.8px at 61px 251px, #fff, transparent),
+        radial-gradient(1.2px 1.2px at 233px 199px, rgba(220, 228, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 311px 131px, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 157px 277px, rgba(255, 255, 255, 0.7), transparent);
+    background-size: 613px 571px, 727px 659px, 541px 787px,
+        257px 283px, 331px 211px, 389px 347px, 223px 241px, 431px 409px, 293px 317px, 367px 263px, 199px 307px;
+}
+
+/* Night needs light text. Navy becomes a pale blue; gold accents stay gold. */
+html[data-sky="night"] {
+    --navy: #cfdcf5;
+    --navy-light: #8fb0e6;
+    --neutral: rgba(255, 255, 255, 0.68);
+    --neutral-dark: rgba(255, 255, 255, 0.88);
+    color-scheme: dark;
+}
+
+html[data-sky="night"] #root :is(h1, h2, h3, h4, h5, h6, p, li, .MuiTypography-root):not(.MuiChip-label) {
+    color: #e3e9f5;
+}
+
+html[data-sky="night"] #root :is(.site-footer-line, .site-footer-name, .MuiTypography-caption, .MuiTypography-body2) {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+html[data-sky="night"] #root a:hover :is(h1, h2, h3, h4, h5, h6),
+html[data-sky="night"] #root a:hover,
+html[data-sky="night"] #root .site-footer-name:hover {
+    color: var(--gold-light);
+}
+
+html[data-sky="night"] .site-nav,
+html[data-sky="night"] .anchors-toggle {
+    background: rgba(10, 22, 52, 0.7);
+}
+
+html[data-sky="night"] .site-nav .site-nav-link {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Nav links, icon links and "read more" are dark by default. */
+html[data-sky="night"] :is(.anchors a > h5, .anchors-toggle span) {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+html[data-sky="night"] .anchors-toggle span {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+html[data-sky="night"] #root :is(.link-icon, .project-links a, .project-read-more, .MuiIconButton-root) {
+    color: #cfdcf5;
+}
+
+html[data-sky="night"] #root :is(.link-icon, .project-links a, .project-read-more, a.link):hover,
+html[data-sky="night"] .anchors a:hover > h5 {
+    color: var(--gold-light);
+}
+
+@media (max-width: 899px) {
+    html[data-sky="night"] .anchors-open .anchors-links {
+        background: rgba(10, 22, 52, 0.85);
+    }
+}
+
+/* Keep page content above the star / grain layer. */
+html[data-bg] #root {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- The little picker shown while experimenting ---------- */
+
+.bg-lab-picker {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2000;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    font: 12px/1.2 'Montserrat', sans-serif;
+    color: #09306B;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.bg-lab-picker select {
+    font: inherit;
+    color: inherit;
+    border: none;
+    background: transparent;
+}
+
+/* Night: a few more dark bits (inline links, timeline line, footer name). */
+html[data-sky="night"] #root a.link {
+    color: var(--gold-light);
+}
+
+html[data-sky="night"] #root .MuiTimelineConnector-root {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Footer: name and the "year | place" line in one color, matching the sky. */
+html[data-sky="night"] #root :is(.footer, .footer-snow-toggle) {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+html[data-sky="day"] #root :is(.footer, .footer-snow-toggle, .site-footer-line, .site-footer-name) {
+    color: var(--navy);
+}
+
+html[data-sky="night"] #root :is(.project-page-title, .project-page-pager-title, .project-page-cta, .block-text a) {
+    color: #e3e9f5;
+}
+
+html[data-sky="night"] #root :is(.project-page-tagline, .project-page-meta, .project-page-pager-label, .project-page figcaption, .site-footer-line) {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+html[data-sky="night"] #root :is(.project-page-links a, .project-page-links .MuiSvgIcon-root) {
+    color: #cfdcf5;
+}

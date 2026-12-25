@@ -127,9 +127,6 @@ export default function PostPage() {
           ) : (
             <span />
           )}
-          <Link to="/blog" className="project-page-pager-center" aria-label="All posts">
-            <span className="project-page-pager-sun" />
-          </Link>
           {newer ? (
             <Link to={entryPath("posts", newer)} className="project-page-pager-next">
               <span className="project-page-pager-label">newer →</span>
