@@ -24,13 +24,7 @@ body {
     position: relative;
     min-height: 100vh;
     background-color: transparent;
-    /* The page is one long gradient, cool at the top and warm at the bottom. Two faint
-       glows give it some depth: a soft haze behind the name and a low warm light under
-       the footer, like the last of the sun at the horizon. */
-    background-image:
-        radial-gradient(ellipse 1100px 520px at 50% 0, rgba(255, 255, 255, 0.16), transparent 70%),
-        radial-gradient(ellipse 1000px 380px at 50% 100%, rgba(213, 196, 113, 0.45), transparent 72%),
-        linear-gradient(to bottom, #90a4b1 0%, var(--gold-super-light) 100%);
+    background-image: linear-gradient(to bottom, #90a4b1 0%, var(--gold-super-light) 100%);
     align-items: center;
     justify-content: center;
 }
