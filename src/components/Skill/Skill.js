@@ -2,9 +2,18 @@ import "./Skill.scss";
 import { Chip } from "@mui/material";
 import { motion } from "framer-motion"; // Import motion
 
+// Dark custom colours get light text, pale ones keep the default dark text.
+const isDark = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 150;
+};
+
 export function Skill(props) {
-  const chipClassName =
-    props.color === "primary"
+  // A custom colour from the admin is stored as its hex.
+  const custom = /^#[0-9a-f]{6}$/i.test(props.color || "") ? props.color : null;
+  const chipClassName = custom
+    ? "skill-chip-custom"
+    : props.color === "primary"
       ? "skill-chip-primary"
       : props.color === "secondary"
         ? "skill-chip-secondary"
@@ -35,7 +44,11 @@ export function Skill(props) {
       exit="exit"
       custom={props.pos} // Pass the position as a custom prop for staggered animation
     >
-      <Chip label={props.label} className={chipClassName} />
+      <Chip
+        label={props.label}
+        className={chipClassName}
+        style={custom ? { backgroundColor: custom, color: isDark(custom) ? "rgba(255, 255, 255, 0.9)" : undefined } : undefined}
+      />
     </motion.div>
   );
 }

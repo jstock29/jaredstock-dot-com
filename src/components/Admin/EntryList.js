@@ -119,19 +119,24 @@ export default function EntryList({ type }) {
           Nothing here yet. Click "New {config.singular}" to start one.
         </Typography>
       ) : (
-        <TableContainer component={Paper} variant="outlined">
+        <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
           <Table size="small">
             <TableHead>
               <TableRow sx={{ backgroundColor: 'action.hover' }}>
                 {dated ? (
                   <TableCell sx={{ fontWeight: 600, display: { xs: 'none', sm: 'table-cell' } }}>Date</TableCell>
                 ) : (
-                  <TableCell sx={{ fontWeight: 600, width: 88 }}>Order</TableCell>
+                  <TableCell sx={{ fontWeight: 600, width: 88, px: { xs: 1, sm: 2 } }}>Order</TableCell>
                 )}
                 <TableCell sx={{ fontWeight: 600 }}>Title</TableCell>
                 <TableCell sx={{ fontWeight: 600, display: { xs: 'none', sm: 'table-cell' } }}>Address</TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>Published</TableCell>
-                <TableCell align="right" sx={{ fontWeight: 600 }}>Actions</TableCell>
+                <TableCell sx={{ fontWeight: 600, px: { xs: 1, sm: 2 } }}>
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Published</Box>
+                  <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>Live</Box>
+                </TableCell>
+                <TableCell align="right" sx={{ fontWeight: 600, px: { xs: 1, sm: 2 } }}>
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Actions</Box>
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -144,7 +149,7 @@ export default function EntryList({ type }) {
                         {entry.publishedAt ? formatDate(entry.publishedAt) : 'Not yet'}
                       </TableCell>
                     ) : (
-                      <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                      <TableCell sx={{ whiteSpace: 'nowrap', px: { xs: 0.5, sm: 2 } }}>
                         <IconButton size="small" disabled={busy || i === 0} onClick={() => move(i, -1)} aria-label="Move up">
                           <ArrowUpwardIcon fontSize="small" />
                         </IconButton>
@@ -162,7 +167,7 @@ export default function EntryList({ type }) {
                     <TableCell sx={{ color: 'text.secondary', fontFamily: 'monospace', fontSize: 13, display: { xs: 'none', sm: 'table-cell' } }}>
                       {hasPage(type, entry) ? entryPath(type, entry) : 'links out'}
                     </TableCell>
-                    <TableCell>
+                    <TableCell sx={{ px: { xs: 1, sm: 2 } }}>
                       <Switch
                         size="small"
                         checked={isPublished(entry)}
@@ -171,9 +176,15 @@ export default function EntryList({ type }) {
                         inputProps={{ 'aria-label': `Published: ${entry.title || entry.name || 'untitled'}` }}
                       />
                     </TableCell>
-                    <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+                    <TableCell align="right" sx={{ whiteSpace: 'nowrap', px: { xs: 0.5, sm: 2 } }}>
                       <Tooltip title="Edit">
-                        <IconButton size="small" component={RouterLink} to={`/admin/${type}/${entry.id}`}>
+                        <IconButton
+                          size="small"
+                          component={RouterLink}
+                          to={`/admin/${type}/${entry.id}`}
+                          aria-label="Edit"
+                          sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
+                        >
                           <EditIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
@@ -185,6 +196,8 @@ export default function EntryList({ type }) {
                             href={live ? entryPath(type, entry) : `${entryPath(type, entry)}?preview=1`}
                             target="_blank"
                             rel="noreferrer"
+                            aria-label={live ? 'View on the site' : 'Preview the draft'}
+                            sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
                           >
                             <OpenInNewIcon fontSize="small" />
                           </IconButton>

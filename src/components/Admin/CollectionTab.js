@@ -12,6 +12,7 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import AddIcon from '@mui/icons-material/Add';
+import ColorField, { SITE_COLORS, Swatch, isHex, swatchFor } from './ColorField';
 
 // ─── Collection schemas ────────────────────────────────────────────────────────
 const SCHEMAS = {
@@ -21,9 +22,12 @@ const SCHEMAS = {
     {
       key: 'color',
       label: 'Shape color',
+      kind: 'color',
       options: [
-        { value: 'blue', label: 'Navy (professional)' },
-        { value: 'gold', label: 'Gold (personal)' },
+        { value: 'blue', label: 'Navy (professional)', swatch: SITE_COLORS.navy },
+        { value: 'blueLight', label: 'Light navy', swatch: SITE_COLORS.navyLight },
+        { value: 'gold', label: 'Gold (personal)', swatch: SITE_COLORS.gold },
+        { value: 'goldLight', label: 'Light gold', swatch: SITE_COLORS.goldLight },
       ],
     },
     { key: 'order', label: 'Order (lower comes first)', type: 'number' },
@@ -43,14 +47,18 @@ const SCHEMAS = {
     {
       key: 'color',
       label: 'Chip color',
+      kind: 'color',
       options: [
-        { value: 'primary', label: 'Navy' },
-        { value: 'secondary', label: 'Gold' },
-        { value: 'default', label: 'Grey' },
+        { value: 'primary', label: 'Navy', swatch: SITE_COLORS.navy },
+        { value: 'secondary', label: 'Light navy', swatch: SITE_COLORS.navyLight },
+        { value: 'default', label: 'Pale navy', swatch: SITE_COLORS.navySuperLight },
       ],
     },
   ],
 };
+
+// On phones a dropdown column (a skill's type) gives way so the row's buttons fit.
+const phoneHidden = (f) => (f.options && f.kind !== 'color' ? { xs: 'none', sm: 'table-cell' } : undefined);
 
 // ─── Empty record factories ────────────────────────────────────────────────────
 const emptyRecord = (collectionName) =>
@@ -88,7 +96,15 @@ const RecordDialog = ({ open, onClose, onSave, collectionName, initial }) => {
       </DialogTitle>
       <DialogContent dividers>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
-          {fields.map((f) => (
+          {fields.map((f) => f.kind === 'color' ? (
+            <ColorField
+              key={f.key}
+              label={f.label}
+              value={form[f.key]}
+              onChange={(v) => handleChange(f.key, v)}
+              options={f.options}
+            />
+          ) : (
             <TextField
               key={f.key}
               label={f.label}
@@ -236,29 +252,41 @@ const CollectionTab = ({ collectionName, title }) => {
           No records yet. Click "Add" to create one.
         </Typography>
       ) : (
-        <TableContainer component={Paper} variant="outlined">
+        <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 2 }}>
           <Table size="small">
             <TableHead>
               <TableRow sx={{ backgroundColor: 'action.hover' }}>
                 {displayFields.map((f) => (
-                  <TableCell key={f.key} sx={{ fontWeight: 600 }}>
-                    {f.label}
+                  <TableCell key={f.key} sx={{ fontWeight: 600, px: { xs: 1, sm: 2 }, display: phoneHidden(f) }}>
+                    {/* The form's hint in brackets is too long for a column header. */}
+                    {f.label.split(' (')[0]}
                   </TableCell>
                 ))}
-                <TableCell align="right" sx={{ fontWeight: 600 }}>Actions</TableCell>
+                <TableCell align="right" sx={{ fontWeight: 600, px: { xs: 1, sm: 2 } }}>
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Actions</Box>
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {records.map((record) => (
                 <TableRow key={record.id} hover>
                   {displayFields.map((f) => (
-                    <TableCell key={f.key} sx={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {String(record[f.key] ?? '—')}
+                    <TableCell
+                      key={f.key}
+                      onClick={() => handleOpenEdit(record)}
+                      sx={{ maxWidth: { xs: 140, sm: 220 }, px: { xs: 1, sm: 2 }, display: phoneHidden(f), cursor: 'pointer', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                    >
+                      {f.kind === 'color' ? (
+                        <Tooltip title={isHex(record[f.key]) ? record[f.key] : f.options.find((o) => o.value === record[f.key])?.label || 'None'}>
+                          <span><Swatch color={swatchFor(record[f.key], f.options)} size={18} /></span>
+                        </Tooltip>
+                      ) : String(f.options?.find((o) => o.value === record[f.key])?.label ?? record[f.key] ?? '—')}
                     </TableCell>
                   ))}
-                  <TableCell align="right">
+                  <TableCell align="right" sx={{ whiteSpace: 'nowrap', px: { xs: 0.5, sm: 2 } }}>
+                    {/* On phones a tap on the row edits it, which leaves room for delete. */}
                     <Tooltip title="Edit">
-                      <IconButton size="small" onClick={() => handleOpenEdit(record)}>
+                      <IconButton size="small" aria-label="Edit" onClick={() => handleOpenEdit(record)} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
                         <EditIcon fontSize="small" />
                       </IconButton>
                     </Tooltip>

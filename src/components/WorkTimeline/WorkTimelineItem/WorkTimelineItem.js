@@ -68,7 +68,8 @@ function shapeForIndex(i) {
 
 // ─── SVG Shape Bullet ──────────────────────────────────────────────────────────
 function ShapeBullet({ shape, color, isVisible }) {
-  const fill = COLOR_MAP[color] || COLOR_MAP.primary;
+  // A custom colour from the admin is stored as its hex.
+  const fill = COLOR_MAP[color] || (/^#[0-9a-f]{6}$/i.test(color || "") ? color : COLOR_MAP.primary);
   const size = (RADIUS + 4) * 2;
   const path = getShapePath(shape);
 
