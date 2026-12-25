@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import { addDoc, collection, doc, getDocFromServer, updateDoc } from 'firebase/firestore';
 import {
-  Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Card, CardContent, CircularProgress,
+  Accordion, AccordionDetails, AccordionSummary, Alert, Autocomplete, Box, Button, Card, CardContent, CircularProgress,
   Container, FormControlLabel, IconButton, Menu, MenuItem, Paper, Snackbar, Switch, TextField,
   ToggleButton, ToggleButtonGroup, Tooltip, Typography,
 } from '@mui/material';
@@ -52,16 +52,16 @@ const BASICS = {
   projects: [
     [{ key: 'tagline', label: 'Tagline', help: 'One-liner under the title on the project page and in the orbit' }],
     [{ key: 'text', label: 'Card description', multiline: true, help: 'Shown on the home page card' }],
-    [{ key: 'year', label: 'Year' }, { key: 'role', label: 'Role' }],
-    [{ key: 'tags', label: 'Tags', kind: 'tags', help: 'Comma separated' }],
-    [{ key: 'link', label: 'Live link' }, { key: 'github', label: 'GitHub URL' }],
+    [{ key: 'year', label: 'Year', kind: 'year' }, { key: 'role', label: 'Role' }],
+    [{ key: 'tags', label: 'Tags', kind: 'tags', help: 'Press Enter or type a comma after each tag' }],
+    [{ key: 'link', label: 'Live link', kind: 'url' }, { key: 'github', label: 'GitHub URL', kind: 'url' }],
     [{ key: 'image', label: 'Card image', kind: 'media', accept: 'image/*', help: 'Home page card and the planet in the orbit' }],
   ],
   publications: [
     [{ key: 'text', label: 'Where it was published', help: 'e.g. "Towards Data Science"' }],
-    [{ key: 'link', label: 'Article URL', help: 'Leave the story below empty and the card links straight here' }],
+    [{ key: 'link', label: 'Article URL', kind: 'url', help: 'Leave the story below empty and the card links straight here' }],
     [{ key: 'tagline', label: 'Tagline', help: 'Shown under the title on its page' }],
-    [{ key: 'year', label: 'Year' }, { key: 'tags', label: 'Tags', kind: 'tags', help: 'Comma separated' }],
+    [{ key: 'year', label: 'Year', kind: 'year' }, { key: 'tags', label: 'Tags', kind: 'tags', help: 'Press Enter or type a comma after each tag' }],
     [{ key: 'image', label: 'Card image', kind: 'media', accept: 'image/*' }],
   ],
   pages: [
@@ -74,10 +74,11 @@ const BASICS = {
   // Title, subtitle and hero sit at the top of a post; these are tucked into "Post settings".
   posts: [
     [{ key: 'publishedAt', label: 'Publish date', kind: 'date', help: 'Set automatically the first time you publish' }],
-    [{ key: 'tags', label: 'Tags', kind: 'tags', help: 'Comma separated' }],
+    [{ key: 'tags', label: 'Tags', kind: 'tags', help: 'Press Enter or type a comma after each tag' }],
     [{
       key: 'blueskyPost',
       label: 'Bluesky post URL',
+      kind: 'url',
       help: 'Paste the link to the Bluesky post that shares this, and its replies show under the post',
     }],
   ],
@@ -115,6 +116,35 @@ function Field(props) {
   return <TextField size="small" fullWidth {...props} value={props.value ?? ''} />;
 }
 
+// Tags as chips: Enter, a comma or leaving the field turns the typed text into a tag.
+function TagsField({ label, value, onChange, helperText }) {
+  const [input, setInput] = useState('');
+  const tags = (value || []).map((t) => t.trim()).filter(Boolean);
+  const add = (text) => {
+    const next = text.split(',').map((t) => t.trim()).filter(Boolean);
+    if (next.length) onChange([...new Set([...tags, ...next])]);
+    setInput('');
+  };
+  return (
+    <Autocomplete
+      multiple
+      freeSolo
+      fullWidth
+      options={[]}
+      value={tags}
+      inputValue={input}
+      onChange={(_, next) => onChange(next.map((t) => t.trim()).filter(Boolean))}
+      onInputChange={(_, text, reason) => {
+        if (reason === 'input' && text.includes(',')) add(text);
+        else setInput(text);
+      }}
+      onBlur={() => input.trim() && add(input)}
+      renderInput={(params) => <TextField {...params} size="small" label={label} helperText={helperText} />}
+      ChipProps={{ size: 'small' }}
+    />
+  );
+}
+
 const toDateInput = (iso) => (iso ? iso.slice(0, 10) : '');
 // Noon UTC keeps the chosen day the same in every US timezone.
 const fromDateInput = (value) => (value ? new Date(`${value}T12:00:00Z`).toISOString() : '');
@@ -123,12 +153,28 @@ function BasicField({ field, entry, set, folder }) {
   const value = entry[field.key];
   switch (field.kind) {
     case 'tags':
+      return <TagsField label={field.label} value={value} onChange={(tags) => set({ [field.key]: tags })} helperText={field.help} />;
+    case 'url':
       return (
         <Field
           label={field.label}
-          value={(value || []).join(', ')}
-          onChange={(e) => set({ [field.key]: e.target.value.split(',') })}
+          type="url"
+         
+          placeholder="https://"
+          value={value}
+          onChange={(e) => set({ [field.key]: e.target.value.trim() })}
           helperText={field.help}
+        />
+      );
+    case 'year':
+      return (
+        <Field
+          label={field.label}
+          value={value}
+          onChange={(e) => set({ [field.key]: e.target.value.replace(/[^0-9]/g, '').slice(0, 4) })}
+          helperText={field.help}
+          inputProps={{ inputMode: 'numeric', pattern: '[0-9]*' }}
+          sx={{ maxWidth: { sm: 160 } }}
         />
       );
     case 'media':
@@ -220,7 +266,7 @@ function BlockFields({ block, update, folder, onInsertMedia }) {
     case 'embed':
       return (
         <>
-          <Field label="YouTube / Vimeo / https URL" value={block.url} onChange={(e) => update({ url: e.target.value })} />
+          <Field label="YouTube / Vimeo / https URL" type="url" value={block.url} onChange={(e) => update({ url: e.target.value })} />
           <Field label="Caption" value={block.caption} onChange={(e) => update({ caption: e.target.value })} />
           <Select label="Width" value={block.width || 'wide'} onChange={(width) => update({ width })} options={WIDTHS} />
         </>
@@ -838,7 +884,8 @@ export default function EntryEditor() {
                 </CardContent>
               </Card>
             ))}
-            <Box sx={{ display: { xs: 'none', sm: 'flex' }, gap: 1 }}>
+            {/* Posts get a bar pinned to the bottom on phones instead (below). */}
+            <Box sx={{ display: { xs: isPost ? 'none' : 'flex', sm: 'flex' }, gap: 1, flexWrap: 'wrap' }}>
               <AddBlockButton onAdd={(b) => insertBlocks(blocks.length, [b])} />
               <Button size="small" startIcon={<AddPhotoIcon />} onClick={() => photoRef.current?.click()}>
                 Add photos
@@ -903,8 +950,9 @@ export default function EntryEditor() {
         }}
       />
 
-      {/* Phone: the two things you add most, always under your thumb. */}
-      {view === 'write' && !typing && (
+      {/* Phone, posts only: the two things you add most, always under your thumb. Projects and
+          pages have a form above their story, so the bar would only sit over those fields. */}
+      {isPost && view === 'write' && !typing && (
         <Paper
           elevation={8}
           sx={{

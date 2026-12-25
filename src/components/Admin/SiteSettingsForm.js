@@ -114,10 +114,10 @@ export default function SiteSettingsForm() {
 
       <Section title="Header" help="The big name over the orbits, and the icons under it. Clear a link to hide its icon.">
         <Field label="Name" value={form.name} onChange={(e) => set('name')(e.target.value)} />
-        <Field label="GitHub URL" value={form.links.github} onChange={onText('links', 'github')} />
-        <Field label="LinkedIn URL" value={form.links.linkedin} onChange={onText('links', 'linkedin')} />
-        <Field label="Bluesky URL" value={form.links.bluesky} onChange={onText('links', 'bluesky')} />
-        <Field label="Email" value={form.links.email} onChange={onText('links', 'email')} />
+        <Field label="GitHub URL" value={form.links.github} onChange={onText('links', 'github')} type="url" />
+        <Field label="LinkedIn URL" value={form.links.linkedin} onChange={onText('links', 'linkedin')} type="url" />
+        <Field label="Bluesky URL" value={form.links.bluesky} onChange={onText('links', 'bluesky')} type="url" />
+        <Field label="Email" value={form.links.email} onChange={onText('links', 'email')} type="email" />
       </Section>
 
       <Section title="About">

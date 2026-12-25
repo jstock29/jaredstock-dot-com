@@ -26,6 +26,14 @@
     transition: all 0.2s ease !important;
 }
 
+.skill-chip-custom {
+    margin: var.$spacing-xxs var.$spacing-xxs;
+    border-radius: 20px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.skill-chip-custom:hover,
 .skill-chip:hover,
 .skill-chip-primary:hover,
 .skill-chip-secondary:hover {
